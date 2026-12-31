@@ -116,10 +116,13 @@ const EDGE_NORMALS = [0, 60, 120, 180, 240, 300].map((degrees) => {
 /**
  * Road models are free-standing tiles with deep sides and a sloping lip. Set into
  * a flat plane, that lip would show as a groove around every Road, so push the
- * rim of the grass out to the true hex edge and drop the buried sides.
+ * rim of the grass out to the true hex edge and drop the buried sides. The kit's
+ * shading of the flat grass is also slightly uneven, so make it exactly the plane's.
  */
 function squareOffRoad(source: BufferGeometry): BufferGeometry {
   const position = source.getAttribute('position') as BufferAttribute;
+  const normal = source.getAttribute('normal').clone() as BufferAttribute;
+  const uv = source.getAttribute('uv').clone() as BufferAttribute;
   const index = source.getIndex();
   if (!index) throw new Error('Expected an indexed Road model');
 
@@ -129,6 +132,10 @@ function squareOffRoad(source: BufferGeometry): BufferGeometry {
     const y = position.getY(i);
     let z = position.getZ(i);
     if (y > -0.001) {
+      if (normal.getY(i) > 0.9) {
+        normal.setXYZ(i, 0, 1, 0);
+        uv.setXY(i, ...GRASS_UV);
+      }
       const edges = EDGE_NORMALS.filter(
         (n) => Math.abs(x * n.x + z * n.z - (APOTHEM - LIP)) < 0.002,
       );
@@ -151,8 +158,8 @@ function squareOffRoad(source: BufferGeometry): BufferGeometry {
 
   const geometry = new BufferGeometry();
   geometry.setAttribute('position', new Float32BufferAttribute(points, 3));
-  geometry.setAttribute('normal', source.getAttribute('normal'));
-  geometry.setAttribute('uv', source.getAttribute('uv'));
+  geometry.setAttribute('normal', normal);
+  geometry.setAttribute('uv', uv);
   geometry.setIndex(triangles);
   return geometry;
 }
