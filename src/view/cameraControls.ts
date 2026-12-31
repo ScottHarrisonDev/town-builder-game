@@ -54,6 +54,11 @@ export class CameraControls {
     return this.orbit.target;
   }
 
+  /** The compass direction the camera looks from, as an angle about the vertical. */
+  get heading(): number {
+    return this.orbit.getAzimuthalAngle();
+  }
+
   /** Tell the camera how far the Town reaches from the Castle. */
   setTownRadius(radius: number): void {
     this.townRadius = radius;

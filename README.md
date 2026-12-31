@@ -23,9 +23,13 @@ Then open the address it prints.
 | Action | Control |
 |---|---|
 | Place the Next Item | Left-click |
+| Rotate it 60° | `R`, or `Shift` + `R` for the other way |
+| Undo the last placement | `Ctrl`/`Cmd` + `Z`, or the button |
 | Orbit | Right-drag |
 | Pan | Middle-drag, or `W` `A` `S` `D` |
 | Zoom | Wheel |
+
+Your Town is saved in the browser as you play.
 
 ## Credits
 

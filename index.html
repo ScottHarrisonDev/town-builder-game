@@ -8,9 +8,39 @@
   </head>
   <body>
     <canvas id="scene" aria-label="Your town"></canvas>
-    <section id="next-item" class="next-item" aria-label="Next item" aria-live="polite">
-      <span class="next-item__name"></span>
+
+    <section id="next-item" class="next-item" aria-label="Next item">
+      <canvas aria-hidden="true"></canvas>
+      <span class="next-item__name" aria-live="polite"></span>
     </section>
+
+    <div id="toolbar" class="toolbar" role="toolbar" aria-label="Game">
+      <button type="button" data-action="undo" aria-label="Undo" title="Undo (Ctrl or Cmd + Z)" disabled>
+        <svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5" /><path d="M4 9h10a6 6 0 0 1 0 12h-3" /></svg>
+      </button>
+      <button type="button" data-action="mute" aria-label="Mute" title="Mute" aria-pressed="false">
+        <svg viewBox="0 0 24 24">
+          <path d="M11 5 6 9H3v6h3l5 4z" />
+          <path class="when-on" d="M15 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" />
+          <path class="when-muted" d="m15.5 9.5 5 5m0-5-5 5" />
+        </svg>
+      </button>
+      <button type="button" data-action="new-town" aria-label="New town" title="New town">
+        <svg viewBox="0 0 24 24"><path d="M5 21V4M5 5h13l-3 4 3 4H5" /></svg>
+      </button>
+    </div>
+
+    <dialog id="new-town" class="dialog" aria-labelledby="new-town-title">
+      <form method="dialog">
+        <h2 id="new-town-title">Start a new town?</h2>
+        <p>Your current town will be cleared for good.</p>
+        <div class="dialog__buttons">
+          <button value="cancel" autofocus>Keep building</button>
+          <button value="confirm" class="primary">New town</button>
+        </div>
+      </form>
+    </dialog>
+
     <p id="message" role="status">Loading…</p>
     <script type="module" src="/src/main.ts"></script>
   </body>

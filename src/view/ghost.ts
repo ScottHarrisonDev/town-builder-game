@@ -34,9 +34,10 @@ export class Ghost {
     }
   }
 
-  showAt(hex: Hex, valid: boolean): void {
+  showAt(hex: Hex, angle: number, valid: boolean): void {
     const { x, z } = hexToWorld(hex);
     this.group.position.set(x, HOVER, z);
+    this.group.rotation.y = angle;
     this.material.color.copy(valid ? VALID : INVALID);
     this.material.emissive.copy(INVALID);
     this.material.emissiveIntensity = valid ? 0 : 0.55;
