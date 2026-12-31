@@ -8,7 +8,7 @@ const PAN_KEYS: Readonly<Record<string, readonly [right: number, forward: number
   KeyD: [1, 0],
 };
 /** How far past the edge of the Town the camera may wander. */
-const MARGIN = 12;
+const MARGIN = 4;
 
 /** Right-drag orbits, middle-drag or WASD pans, the wheel zooms. */
 export class CameraControls {
