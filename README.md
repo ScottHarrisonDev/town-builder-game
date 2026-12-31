@@ -22,6 +22,7 @@ Then open the address it prints.
 
 | Action | Control |
 |---|---|
+| Place the Next Item | Left-click |
 | Orbit | Right-drag |
 | Pan | Middle-drag, or `W` `A` `S` `D` |
 | Zoom | Wheel |
