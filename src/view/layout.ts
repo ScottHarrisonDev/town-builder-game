@@ -25,3 +25,6 @@ export function worldToHex(x: number, z: number): Hex {
   else if (errorR > errorS) hexR = -hexQ - hexS;
   return { q: hexQ + 0, r: hexR + 0 }; // + 0 turns -0 into 0
 }
+
+/** The angle about the vertical for a Rotation. Each step turns 60° clockwise from above. */
+export const rotationToAngle = (rotation: number): number => (-rotation * Math.PI) / 3;
