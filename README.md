@@ -2,6 +2,8 @@
 
 A relaxed medieval village builder for the browser. Grow a Town outward from its Castle, one randomly drawn Item at a time.
 
+**Play it at <https://scottharrisondev.github.io/town-builder-game/>**
+
 ## Running it
 
 ```bash
@@ -30,6 +32,10 @@ Then open the address it prints.
 | Zoom | Wheel |
 
 Your Town is saved in the browser as you play.
+
+## Publishing
+
+Every change to `main` is tested, built and published to GitHub Pages by `.github/workflows/deploy.yml`.
 
 ## Credits
 
