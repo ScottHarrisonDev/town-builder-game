@@ -26,6 +26,13 @@ export const saveGame = (game: Game): void => write(TOWN_KEY, game.snapshot());
 /** Null when there is no save, or none that can be used. */
 export const loadGame = (): Game | null => Game.restore(read(TOWN_KEY));
 
+/** Calls back when another tab saves the Town. Browsers never report a tab's own saves to it. */
+export function onSavedElsewhere(callback: () => void): void {
+  addEventListener('storage', (event) => {
+    if (event.key === TOWN_KEY) callback();
+  });
+}
+
 export const saveMuted = (muted: boolean): void => write(MUTED_KEY, muted);
 
 export const loadMuted = (): boolean => read(MUTED_KEY) === true;

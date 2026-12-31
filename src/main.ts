@@ -3,7 +3,7 @@ import { CASTLE, ITEMS } from './game/catalogue';
 import { Game } from './game/game';
 import { hexKey } from './game/hex';
 import { Sound } from './sound';
-import { loadGame, loadMuted, saveGame, saveMuted } from './storage';
+import { loadGame, loadMuted, onSavedElsewhere, saveGame, saveMuted } from './storage';
 import { Aim } from './view/aim';
 import { CameraControls } from './view/cameraControls';
 import { Clouds } from './view/clouds';
@@ -72,6 +72,14 @@ async function start(): Promise<void> {
     show({ animate: true });
     saveGame(game);
   };
+
+  // Follow along, or this tab's next save would overwrite what the other one built.
+  onSavedElsewhere(() => {
+    const saved = loadGame();
+    if (!saved) return;
+    game = saved;
+    show();
+  });
 
   const undo = () => {
     if (game.undo()) changed();

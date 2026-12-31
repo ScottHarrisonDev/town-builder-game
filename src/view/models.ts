@@ -3,10 +3,12 @@ import {
   BufferGeometry,
   CanvasTexture,
   Float32BufferAttribute,
-  type Material,
+  ImageLoader,
+  LoadingManager,
   Matrix4,
   type Mesh,
-  type MeshStandardMaterial,
+  MeshStandardMaterial,
+  SRGBColorSpace,
   type Texture,
 } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -35,6 +37,11 @@ const GRASS_SWATCH = {
   dark: '#4c8a2c',
 };
 
+const TEXTURE = 'hexagons_medieval.png';
+/** Stands in for the texture that every model names, so that it is not decoded for each one. */
+const BLANK_PIXEL =
+  'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+
 /** Loads the kit's models, which all share a single texture and so a single material. */
 export class ModelLibrary {
   private constructor(
@@ -43,34 +50,28 @@ export class ModelLibrary {
   ) {}
 
   static async load(names: readonly string[]): Promise<ModelLibrary> {
-    const loader = new GLTFLoader().setPath(`${import.meta.env.BASE_URL}models/`);
-    const materials: Material[] = [];
-    const entries = await Promise.all(
-      names.map(async (name) => {
-        const { scene } = await loader.loadAsync(`${name}.gltf`);
-        scene.updateMatrixWorld(true);
-        const parts: ModelPart[] = [];
-        scene.traverse((object) => {
-          const mesh = object as Mesh;
-          if (!mesh.isMesh) return;
-          materials.push(mesh.material as Material);
-          const geometry = name.startsWith(ROAD_PREFIX)
-            ? squareOffRoad(mesh.geometry)
-            : mesh.geometry;
-          parts.push({ name: mesh.name, geometry, matrix: mesh.matrixWorld.clone() });
-        });
-        return [name, parts] as const;
-      }),
-    );
-    const [shared, ...duplicates] = materials as MeshStandardMaterial[];
-    if (!shared) throw new Error('No models were loaded');
-    shared.roughness = 1;
-    for (const duplicate of duplicates) {
-      if (duplicate.map !== shared.map) duplicate.map?.dispose();
-      duplicate.dispose();
-    }
-    if (shared.map) shared.map = repaintGrass(shared.map);
-    return new ModelLibrary(new Map(entries), shared);
+    const path = `${import.meta.env.BASE_URL}models/`;
+    const manager = new LoadingManager();
+    manager.setURLModifier((url) => (url.endsWith(TEXTURE) ? BLANK_PIXEL : url));
+    const loader = new GLTFLoader(manager).setPath(path);
+    const loadingTexture = new ImageLoader().loadAsync(path + TEXTURE);
+    const loadingModels = names.map(async (name) => {
+      const { scene } = await loader.loadAsync(`${name}.gltf`);
+      scene.updateMatrixWorld(true);
+      const parts: ModelPart[] = [];
+      scene.traverse((object) => {
+        const mesh = object as Mesh;
+        if (!mesh.isMesh) return;
+        const geometry = name.startsWith(ROAD_PREFIX)
+          ? squareOffRoad(mesh.geometry)
+          : mesh.geometry;
+        parts.push({ name: mesh.name, geometry, matrix: mesh.matrixWorld.clone() });
+      });
+      return [name, parts] as const;
+    });
+    const [image, ...entries] = await Promise.all([loadingTexture, ...loadingModels]);
+    const material = new MeshStandardMaterial({ map: createTexture(image), roughness: 1 });
+    return new ModelLibrary(new Map(entries), material);
   }
 
   parts(name: string): readonly ModelPart[] {
@@ -84,8 +85,8 @@ export class ModelLibrary {
   }
 }
 
-function repaintGrass(source: Texture): Texture {
-  const image = source.image as ImageBitmap;
+/** The kit's texture, with its grass repainted. */
+function createTexture(image: HTMLImageElement): Texture {
   const canvas = document.createElement('canvas');
   canvas.width = image.width;
   canvas.height = image.height;
@@ -101,9 +102,8 @@ function repaintGrass(source: Texture): Texture {
   context.fillRect(x, top, width * canvas.width, height * canvas.height);
 
   const texture = new CanvasTexture(canvas);
-  texture.flipY = source.flipY;
-  texture.colorSpace = source.colorSpace;
-  source.dispose();
+  texture.flipY = false; // As glTF expects.
+  texture.colorSpace = SRGBColorSpace;
   return texture;
 }
 

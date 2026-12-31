@@ -30,9 +30,10 @@ export class Aim {
     });
     canvas.addEventListener('pointerdown', (event) => {
       this.moveTo(event);
-      // A press only counts as a click if no other button is involved.
+      // A press only counts as a click if no other button is involved. On a Mac,
+      // Ctrl makes it a right click.
       this.press =
-        event.button === 0 && event.buttons === 1
+        event.button === 0 && event.buttons === 1 && !event.ctrlKey
           ? { x: event.clientX, y: event.clientY, moved: false }
           : null;
     });

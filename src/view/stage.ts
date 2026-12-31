@@ -62,7 +62,8 @@ export class Stage {
     this.fog.near = distance + 14;
     this.fog.far = distance + 95;
 
-    const reach = Math.min(16 + distance * 0.9, 70);
+    // Wide enough that shadows only run out where the haze has taken over.
+    const reach = Math.min(40 + distance * 0.5, 70);
     const shadowCamera = this.sun.shadow.camera;
     if (Math.abs(shadowCamera.right - reach) > 0.5) {
       shadowCamera.left = shadowCamera.bottom = -reach;
