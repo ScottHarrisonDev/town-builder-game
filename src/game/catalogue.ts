@@ -25,10 +25,10 @@ export const CASTLE: Item = {
  * Saved Towns refer to Items by id, so an id must never change.
  */
 export const ITEMS: readonly Item[] = [
-  { id: 'cottage', name: 'Cottage', kind: 'building', model: 'building_home_A_blue', weight: 4 },
-  { id: 'townhouse', name: 'Townhouse', kind: 'building', model: 'building_home_B_blue', weight: 4 },
+  { id: 'cottage', name: 'Cottage', kind: 'building', model: 'building_home_A_blue', weight: 12 },
+  { id: 'townhouse', name: 'Townhouse', kind: 'building', model: 'building_home_B_blue', weight: 12 },
   { id: 'wheat-field', name: 'Wheat field', kind: 'building', model: 'building_grain', weight: 2 },
-  { id: 'well', name: 'Well', kind: 'building', model: 'building_well_blue', weight: 2 },
+  { id: 'well', name: 'Well', kind: 'building', model: 'building_well_blue', weight: 0.2 },
   { id: 'market', name: 'Market', kind: 'building', model: 'building_market_blue', weight: 1 },
   { id: 'tavern', name: 'Tavern', kind: 'building', model: 'building_tavern_blue', weight: 1 },
   { id: 'windmill', name: 'Windmill', kind: 'building', model: 'building_windmill_blue', weight: 1 },

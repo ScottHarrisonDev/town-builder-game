@@ -7,6 +7,7 @@ import { loadGame, loadMuted, onSavedElsewhere, saveGame, saveMuted } from './st
 import { Aim } from './view/aim';
 import { CameraControls } from './view/cameraControls';
 import { Clouds } from './view/clouds';
+import { ControlsPanel } from './view/controlsPanel';
 import { Dust } from './view/dust';
 import { Ghost } from './view/ghost';
 import { Ground } from './view/ground';
@@ -44,6 +45,10 @@ async function start(): Promise<void> {
   const aim = new Aim(stage.camera, canvas);
   const box = new NextItemBox(element('#next-item'), models);
   const toolbar = new Toolbar(element('#toolbar'), element<HTMLDialogElement>('#new-town'));
+  const controlsPanel = new ControlsPanel(
+    element('#controls'),
+    element<HTMLButtonElement>('#toolbar [data-action="controls"]'),
+  );
   stage.scene.add(
     ground.group,
     town.mesh,
@@ -111,6 +116,7 @@ async function start(): Promise<void> {
     show();
     saveGame(game);
     controls.recentre();
+    controlsPanel.open();
   };
 
   addEventListener('keydown', (event) => {
@@ -124,6 +130,8 @@ async function start(): Promise<void> {
       game.rotate(event.shiftKey ? -1 : 1);
       sound.rotate();
       changed();
+    } else if (key === 'escape') {
+      controlsPanel.close();
     }
   });
 
@@ -147,6 +155,7 @@ async function start(): Promise<void> {
   show();
   saveGame(game); // So a refresh before the first move keeps the same Next Item.
   toolbar.setMuted(sound.muted);
+  if (game.town.length === 1) controlsPanel.open(); // Only the Castle, so it is still a new town.
   element('#message').textContent = '';
   if (import.meta.env.DEV) Object.assign(window, { stage, controls, town, game: () => game });
 

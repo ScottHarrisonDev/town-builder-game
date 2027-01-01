@@ -31,6 +31,8 @@ Then open the address it prints.
 | Pan | Middle-drag, or `W` `A` `S` `D` |
 | Zoom | Wheel |
 
+Items can go on any empty Hex right next to one already in the Town. The controls also appear in the game with each new Town, and from the **?** button at the top right.
+
 Your Town is saved in the browser as you play.
 
 ## Publishing

@@ -25,10 +25,34 @@
           <path class="when-muted" d="m15.5 9.5 5 5m0-5-5 5" />
         </svg>
       </button>
+      <button type="button" data-action="controls" aria-label="Controls" title="Controls" aria-expanded="false" aria-controls="controls">
+        <svg viewBox="0 0 24 24"><path d="M8 8.5a4 4 0 1 1 6.2 3.3C12.8 12.8 12 13.6 12 15.5M12 20v.01" /></svg>
+      </button>
       <button type="button" data-action="new-town" aria-label="New town" title="New town">
-        <svg viewBox="0 0 24 24"><path d="M5 21V4M5 5h13l-3 4 3 4H5" /></svg>
+        <svg viewBox="0 0 24 24">
+          <path d="M4 21V4h3v3h3V4h4v3h3V4h3v17z" />
+          <path d="M9.5 21v-5a2.5 2.5 0 0 1 5 0v5" />
+        </svg>
       </button>
     </div>
+
+    <section id="controls" class="controls" aria-labelledby="controls-title" hidden>
+      <header>
+        <h2 id="controls-title">Controls</h2>
+        <button type="button" data-action="close" aria-label="Close controls" title="Close (Esc)">
+          <svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></svg>
+        </button>
+      </header>
+      <dl>
+        <div><dt>Place</dt><dd>Left-click</dd></div>
+        <div><dt>Rotate</dt><dd><kbd>R</kbd> or <kbd>Shift</kbd> <kbd>R</kbd></dd></div>
+        <div><dt>Undo</dt><dd><kbd>Ctrl</kbd> / <kbd>Cmd</kbd> <kbd>Z</kbd></dd></div>
+        <div><dt>Orbit</dt><dd>Right-drag</dd></div>
+        <div><dt>Move</dt><dd><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or middle-drag</dd></div>
+        <div><dt>Zoom</dt><dd>Mouse wheel</dd></div>
+      </dl>
+      <p>Build right next to anything in your town.</p>
+    </section>
 
     <dialog id="new-town" class="dialog" aria-labelledby="new-town-title">
       <form method="dialog">
