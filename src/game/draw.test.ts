@@ -53,13 +53,23 @@ describe('over many Draws', () => {
     expect([...new Set(repeated)].sort()).toEqual(['hex_road_A', 'hex_road_B', 'hex_road_C']);
   });
 
+  it('the Well is far rarer than any other Building', () => {
+    const counts = new Map<string, number>();
+    for (const { id, kind } of drawn) {
+      if (kind === 'building') counts.set(id, (counts.get(id) ?? 0) + 1);
+    }
+    const well = counts.get('well')!;
+    counts.delete('well');
+    expect(Math.min(...counts.values())).toBeGreaterThan(3 * well);
+  });
+
   it('homes, simple Roads and trees are common, mountains and big junctions rare', () => {
     /** Average number of Draws per Item among those whose model matches. */
     const frequency = (model: RegExp) => {
       const matches = drawn.filter((item) => model.test(item.model));
       return matches.length / new Set(matches).size;
     };
-    expect(frequency(/home/)).toBeGreaterThan(1.5 * frequency(/^building/));
+    expect(frequency(/home/)).toBeGreaterThan(4 * frequency(/^building(?!_home)/));
     expect(frequency(/road_[ABC]$/)).toBeGreaterThan(2 * frequency(/road_[D-L]$/));
     expect(frequency(/road_[D-G]$/)).toBeGreaterThan(1.5 * frequency(/road_[H-L]$/));
     expect(frequency(/^trees/)).toBeGreaterThan(2 * frequency(/^mountain/));
